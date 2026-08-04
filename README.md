@@ -1,50 +1,109 @@
-# Welcome to your Expo app 👋
+# aair-native-task
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native (Expo) task manager app — add tasks with a title, description, date, and time, filter them by status or due date, and track completion. Supports light and dark mode, with persisted state across app restarts.
 
-## Get started
+## Screenshots
 
-1. Install dependencies
+### Home screen
 
-   ```bash
-   npm install
-   ```
+| Light mode                                                              | Dark mode                                                             |
+| ----------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| ![Home screen, empty, light mode](./screenshots/homepage-lightmode.PNG) | ![Home screen, empty, dark mode](./screenshots/homepage-darkmode.PNG) |
 
-2. Start the app
+### Task list with filters
 
-   ```bash
-   npx expo start
-   ```
+| Light mode                                                           | Dark mode                                                          |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| ![Task list, light mode](./screenshots/homepage-tasks-lightmode.PNG) | ![Task list, dark mode](./screenshots/homepage-tasks-darkmode.PNG) |
 
-In the output, you'll find options to open the app in a
+### Task actions
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Tapping a task expands it to reveal Mark as Complete/Incomplete and Delete actions.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+![Task actions expanded, dark mode](./screenshots/task-actions-darkmode.PNG)
 
-## Get a fresh project
+### Add task
 
-When you're ready, run:
+| Light mode                                                          | Dark mode                                                         |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| ![Add task screen, light mode](./screenshots/addtask-lightmode.PNG) | ![Add task screen, dark mode](./screenshots/addtask-darkmode.PNG) |
+
+| Date picker                                                        | Time picker                                                        |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| ![Date picker, dark mode](./screenshots/addtask-date-darkmode.PNG) | ![Time picker, dark mode](./screenshots/addtask-time-darkmode.PNG) |
+
+## Features
+
+- Add tasks with a title, optional description, date, and time
+- Filter tasks: All, Completed, Incomplete, Today, Tomorrow, This Week, Next Week, Next Month
+- Mark tasks as complete/incomplete, or delete them
+- Light/dark mode toggle
+- Task state persisted locally, so tasks survive an app restart
+
+## Tech stack
+
+- [Expo](https://expo.dev) (SDK 54) + [Expo Router](https://docs.expo.dev/router/introduction/)
+- React Native 0.81 / React 19
+- [Redux Toolkit](https://redux-toolkit.js.org/) + [redux-persist](https://github.com/rt2zz/redux-persist) for state management and persistence
+- [date-fns](https://date-fns.org/) for date filtering
+- TypeScript
+
+## Getting started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (LTS recommended)
+- npm (comes with Node)
+- The [Expo Go](https://expo.dev/go) app on your phone (easiest way to run it), or an iOS/Android simulator set up locally
+
+### Install
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Run
 
-## Learn more
+```bash
+npx expo start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+This opens the Expo developer tools in your terminal/browser. From there you can:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- Scan the QR code with the Expo Go app on your phone
+- Press `i` to open in the iOS simulator
+- Press `a` to open in the Android emulator
+- Press `w` to open in a web browser
 
-## Join the community
+Platform-specific shortcuts are also available directly:
 
-Join our community of developers creating universal apps.
+```bash
+npm run ios       # iOS simulator
+npm run android   # Android emulator
+npm run web       # Web browser
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Running tests
+
+```bash
+npm run test
+```
+
+Unit tests cover the core task-management logic (Redux reducer, date filtering, and date formatting) in `__tests__/`.
+
+## Project structure
+
+```
+app/                  # Screens (Expo Router)
+  index.tsx            # Home screen — task list, filters, dark mode toggle
+  add-task.tsx          # Add task screen
+components/
+  Todo.tsx              # Single task item, with expand/complete/delete actions
+redux/
+  store.ts              # Redux store setup (with redux-persist)
+  todoReducer.ts         # Task state slice: add/remove/toggle/setTheme
+utils/
+  dateFilters.ts         # Today/Tomorrow/This Week/etc. filter logic
+  formatTaskDate.ts       # Human-readable date formatting for task cards
+__tests__/              # Unit tests
+```
